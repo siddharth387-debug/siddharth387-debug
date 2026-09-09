@@ -1,8 +1,8 @@
 # Hi, I'm Siddharth 👋
 
-### AI-Assisted Web Developer | MERN Stack & PHP/MySQL | MCA Candidate @ Thiagarajar College of Engineering
+**AI-Assisted Web Developer | MERN Stack & PHP/MySQL | MCA Candidate @ Thiagarajar College of Engineering**
 
-I build full-stack web applications and integrate LLM capabilities to turn conventional software into practical, intelligent experiences. My engineering foundation is rooted in core web development—building REST APIs, managing relational and document databases, implementing secure authentication, and deploying applications to production—accelerated by a disciplined AI development workflow.
+I build full-stack web applications and integrate LLM capabilities to turn conventional software into practical, intelligent experiences. My engineering foundation is rooted in core web development—building REST APIs, managing relational and document databases, implementing secure session/token authentication, and deploying applications to production—accelerated by a disciplined AI development workflow.
 
 [🌐 Live Portfolio](https://siddharth387-debug.github.io/) • [💼 LinkedIn](https://www.linkedin.com/in/siddharth-k-b0a118340/) • [📫 Email](mailto:personalsiddharth387@gmail.com)
 
@@ -13,7 +13,7 @@ I build full-stack web applications and integrate LLM capabilities to turn conve
 - 🎓 **Education:** Pursuing **Master of Computer Applications (MCA)** at **Thiagarajar College of Engineering, Madurai** (2025–2027) with a CGPA of 8.47 / 10.0. Completed **B.Sc. Information Technology** (2022–2025).
 - 🛠️ **Full-Stack Engineering:** Hands-on experience developing end-to-end applications across the **MERN Stack** (React, Node.js, Express, MongoDB) and **PHP / MySQL**.
 - 🔐 **Core Focus Areas:** Backend RESTful API architecture, JWT and session authentication, relational schema normalization, role-based access control (RBAC), and third-party integrations (Razorpay, PDF generation).
-- 🤖 **Pragmatic AI Integration:** Actively integrating Large Language Model (LLM) capabilities into web software using structured prompt engineering and inference APIs (Groq Cloud).
+- 🤖 **Pragmatic AI Integration:** Actively integrating Large Language Model (LLM) capabilities into web software using structured prompt engineering and high-throughput inference APIs (Groq Cloud).
 - 💡 **Engineering Approach:** Curious, implementation-driven, and focused on learning through debugging and shipping real applications.
 
 ---
@@ -21,7 +21,6 @@ I build full-stack web applications and integrate LLM capabilities to turn conve
 ## 🤖 AI-Assisted Development Workflow
 
 I use AI tools (such as Claude Code and Groq API) as an **engineering accelerator**, not as a substitute for software fundamentals.
-
 
 
 - **How I use AI during development:**
@@ -90,13 +89,12 @@ I use AI tools (such as Claude Code and Groq API) as an **engineering accelerato
 
 ---
 
-## 📊 GitHub Activity & Statistics
+## 🎯 Current Engineering Focus
 
-<div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=siddharth387-debug&show_icons=true&theme=github_dark&hide_border=true&bg_color=0D1117&title_color=58A6FF&icon_color=58A6FF&text_color=8B949E" alt="GitHub Stats" height="150" />
-  &nbsp;&nbsp;
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=siddharth387-debug&layout=compact&theme=github_dark&hide_border=true&bg_color=0D1117&title_color=58A6FF&text_color=8B949E" alt="Top Languages" height="150" />
-</div>
+- ⚡ **Full-Stack Architecture:** Building scalable MERN and PHP/MySQL applications with modular controllers and clean RESTful design.
+- 🛡️ **Defensive Security:** Implementing secure HTTP-only cookie authentication, HMAC webhook validation, and RBAC policies.
+- 🤖 **Practical AI Integration:** Grounding LLM outputs using structured prompt contracts, strict ethical guardrails, and deterministic schema validation.
+- 📦 **Production Deployments:** Managing automated CI/CD pipelines, environment configurations, and continuous delivery via GitHub Pages, Vercel, and Render.
 
 ---
 
