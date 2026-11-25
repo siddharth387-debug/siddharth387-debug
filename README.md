@@ -1,6 +1,6 @@
 # Hi, I'm Siddharth 👋
 
-**AI-Assisted Web Developer | MERN Stack & PHP/MySQL | MCA Candidate @ Thiagarajar College of Engineering**
+ Web Developer | MERN Stack & PHP/MySQL | MCA Candidate @ Thiagarajar College of Engineering**
 
 I build full-stack web applications and integrate LLM capabilities to turn conventional software into practical, intelligent experiences. My engineering foundation is rooted in core web development—building REST APIs, managing relational and document databases, implementing secure session/token authentication, and deploying applications to production—accelerated by a disciplined AI development workflow.
 
@@ -18,9 +18,7 @@ I build full-stack web applications and integrate LLM capabilities to turn conve
 
 ---
 
-## 🤖 AI-Assisted Development Workflow
-
-I use AI tools (such as Claude Code and Groq API) as an **engineering accelerator**, not as a substitute for software fundamentals.
+## 🤖 Workflow
 
 
 - **How I use AI during development:**
