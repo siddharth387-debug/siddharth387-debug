@@ -74,7 +74,28 @@
   <a href="https://github.com/siddharth387-debug/serviceMarketplace"><img src="https://raw.githubusercontent.com/siddharth387-debug/siddharth387-debug/output/pill-code.svg" height="32" alt="Source Code" /></a>
 </p>
 
-<!-- ═══════════════════════ TECH DISTRICT · STATS · SKYLINE ═══════════════════ -->
+<!-- ═══════════════════════ ANIMATED PINNED REPOSITORIES (2x3) ════════════════ -->
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/siddharth387-debug/siddharth387-debug/output/pinned-header.svg" width="100%" alt="Pinned Repositories — Active Production Fleet" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/siddharth387-debug/Tce-apprisal"><img src="https://raw.githubusercontent.com/siddharth387-debug/siddharth387-debug/output/pin-appraisal.svg" width="49%" alt="Pinned: Tce-apprisal" /></a>
+  <a href="https://github.com/siddharth387-debug/TerraGrid"><img src="https://raw.githubusercontent.com/siddharth387-debug/siddharth387-debug/output/pin-terragrid.svg" width="49%" alt="Pinned: TerraGrid" /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/siddharth387-debug/sceneseed"><img src="https://raw.githubusercontent.com/siddharth387-debug/siddharth387-debug/output/pin-sceneseed.svg" width="49%" alt="Pinned: sceneseed" /></a>
+  <a href="https://github.com/siddharth387-debug/rowl-ai"><img src="https://raw.githubusercontent.com/siddharth387-debug/siddharth387-debug/output/pin-rowl.svg" width="49%" alt="Pinned: rowl-ai" /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/siddharth387-debug/flowstate-lofi"><img src="https://raw.githubusercontent.com/siddharth387-debug/siddharth387-debug/output/pin-flowstate.svg" width="49%" alt="Pinned: flowstate-lofi" /></a>
+  <a href="https://github.com/siddharth387-debug/serviceMarketplace"><img src="https://raw.githubusercontent.com/siddharth387-debug/siddharth387-debug/output/pin-servehub.svg" width="49%" alt="Pinned: serviceMarketplace" /></a>
+</p>
+
+<!-- ═══════════════════════ TECH DISTRICT · STATS · ACTIVITY · SKYLINE ════════ -->
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/siddharth387-debug/siddharth387-debug/output/stack.svg" width="100%" alt="Tech District — Languages, Frontend, Backend & Security, Data, Testing & DevOps, Applied LLM" />
@@ -85,7 +106,11 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/siddharth387-debug/siddharth387-debug/output/night-city.svg" width="100%" alt="Contribution City — Every Building Is a Day of Contributions" />
+  <img src="https://raw.githubusercontent.com/siddharth387-debug/siddharth387-debug/output/activity.svg" width="100%" alt="Contribution & Commit Activity Telemetry — 12-Month Velocity, Weekly Rhythm & Live Git Dispatch" />
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/siddharth387-debug/siddharth387-debug/output/night-city.svg" width="100%" alt="Contribution City — Every Neon Tower Is a Day of Shipping" />
 </p>
 
 <p align="center">

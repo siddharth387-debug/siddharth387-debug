@@ -41,6 +41,7 @@ export default {
       accent: "#2de2e6",
       title: "Faculty Appraisal System",
       tagline: "Institution-wide appraisal & governance portal for TCE",
+      pinDesc: "5-role, 4-stage appraisal portal for 350+ faculty across 16 departments with OAuth, ERP sync & Gemini fallback.",
       live: "https://tfpep.tceapps.in/",
       repo: "https://github.com/siddharth387-debug/Tce-apprisal",
       highlights: [
@@ -60,6 +61,7 @@ export default {
       accent: "#05ffa1",
       title: "TerraGrid AI",
       tagline: "Geospatial renewable-energy & grid-interconnection screening",
+      pinDesc: "120 km solar, wind & grid-interconnection screening using NASA POWER, NREL, OSM & a 5-tool Gemini orchestrator.",
       live: "https://terragrid-ai.onrender.com/",
       repo: "https://github.com/siddharth387-debug/TerraGrid",
       highlights: [
@@ -79,6 +81,7 @@ export default {
       accent: "#ff71ce",
       title: "SceneSeed",
       tagline: "Voice-first multilingual storyboard desk for Indian creators",
+      pinDesc: "Multilingual voice-to-storyboard desk (EN, Tamil, Hindi, Tanglish & Hinglish) with SVG scenes & Docker Compose.",
       live: "https://sceneseed-ten.vercel.app/",
       repo: "https://github.com/siddharth387-debug/sceneseed",
       highlights: [
@@ -98,6 +101,7 @@ export default {
       accent: "#b967ff",
       title: "Rowl AI",
       tagline: "Mental wellness & reflection platform powered by Groq",
+      pinDesc: "Mental wellness MERN app with ~280 ms Groq Llama inference, safety guardrails, Razorpay & 11 tests.",
       live: "https://rowl-ai-pink.vercel.app/",
       repo: "https://github.com/siddharth387-debug/rowl-ai",
       highlights: [
@@ -117,6 +121,7 @@ export default {
       accent: "#ffb86c",
       title: "FlowState Lo-Fi",
       tagline: "Hands-free beat-drop looping for YouTube lo-fi mixes",
+      pinDesc: "Manifest V3 Chrome extension with 10 phonetic voice commands, A-B beat looping, auto-ducking & headset hooks.",
       live: null,
       repo: "https://github.com/siddharth387-debug/flowstate-lofi",
       highlights: [
@@ -136,6 +141,7 @@ export default {
       accent: "#01cdfe",
       title: "ServeHub",
       tagline: "Community service marketplace for local skill sharing",
+      pinDesc: "Multi-role community service marketplace on a 3NF MySQL schema with PDO prepared queries, CSRF & session RBAC.",
       live: null,
       repo: "https://github.com/siddharth387-debug/serviceMarketplace",
       highlights: [

@@ -606,18 +606,18 @@ function stats({ repos, total, current, longest, langs }) {
 
 // ───────────────────────── 6. CONTRIBUTION CITY ─────────────────────────
 function contributionCity({ days, total, login }) {
-  const W = 1000, H = 420, r = rng(42);
+  const W = 1000, H = 430, r = rng(42);
   const weeks = Math.max(...days.map((x) => x.week)) + 1;
   const maxCount = Math.max(1, ...days.map((x) => x.count));
   const hw = 9.6, hh = 4.8;
-  const ox = (W - (weeks + 7) * hw) / 2 + 7 * hw, oy = 118;
+  const ox = (W - (weeks + 7) * hw) / 2 + 7 * hw, oy = 126;
   const sorted = [...days].sort((p, q) => p.week + p.day - (q.week + q.day) || p.week - q.week);
   let city = "";
   for (const c of sorted) {
     const cx = ox + (c.week - c.day) * hw, cy = oy + (c.week + c.day) * hh;
     const delay = (c.week / weeks) * 4 + c.day * 0.05;
     if (!c.count && !c.level) {
-      city += `<polygon class="tile" style="${d(delay)}" points="${pts([[cx, cy - hh * 0.85], [cx + hw * 0.85, cy], [cx, cy + hh * 0.85], [cx - hw * 0.85, cy]])}" fill="${PAL.road}" stroke="#331a6b" stroke-width=".6"/>`;
+      city += `<polygon class="tile" style="${d(delay)}" points="${pts([[cx, cy - hh * 0.85], [cx + hw * 0.85, cy], [cx, cy + hh * 0.85], [cx - hw * 0.85, cy]])}" fill="${PAL.road}" stroke="#351b70" stroke-width=".65"/>`;
       if ((c.day === 0 || c.day === 6) && c.week % 4 === 0)
         city += `<g class="tile" style="${d(delay)}"><line x1="${f(cx)}" y1="${f(cy)}" x2="${f(cx)}" y2="${f(cy - 6)}" stroke="#5c3b9e" stroke-width=".8"/><circle cx="${f(cx)}" cy="${f(cy - 6.5)}" r="1.3" fill="${PAL.window}" class="tw" style="${d(r() * 3)}"/></g>`;
       continue;
@@ -629,16 +629,191 @@ function contributionCity({ days, total, login }) {
       beacon: norm > 0.75,
     });
   }
+  // isometric legend cubes (Less -> More)
+  const legCols = [PAL.road, "#5e35b1", "#7b5cff", "#b967ff", "#2de2e6"];
+  let legend = `<g class="fu" style="${d(0.5)}"><text x="40" y="96" font-size="10" class="mono" fill="${PAL.dim}" letter-spacing="1.5">LESS</text>`;
+  legCols.forEach((col, i) => {
+    const lx = 86 + i * 22, ly = 93, lh = i * 2.6;
+    legend += building({ cx: lx, cy: ly, hw: 6, hh: 3, h: lh, top: col, r, cls: "fi", delay: 0.6 + i * 0.1, windows: false });
+  });
+  legend += `<text x="${86 + legCols.length * 22 + 4}" y="96" font-size="10" class="mono" fill="${PAL.cyan}" letter-spacing="1.5">MORE</text></g>`;
+
+  // cruising neon sky-gliders
+  const glider = (y0, y1, col, dur, dl) =>
+    `<g><line x1="-34" y1="0" x2="0" y2="0" stroke="${col}" stroke-width="1.8" stroke-linecap="round" opacity=".65"/><circle cx="0" cy="0" r="2.2" fill="#fff" filter="url(#glowS)"/><circle cx="-34" cy="0" r="1.4" fill="${PAL.beacon}" class="bk"/><animateTransform attributeName="transform" type="translate" from="-40 ${y0}" to="${W + 60} ${y1}" begin="${dl}s" dur="${dur}s" repeatCount="indefinite"/></g>`;
+
   const body = `
   ${shootingStar(600, 50, 2)}${shootingStar(300, 30, 7)}
   ${moon(860, 80, 38)}
-  ${sectionTitle(40, 46, "🌃", "CONTRIBUTION CITY", `${total} contributions in the last year — every building is a day of code`, PAL.cyan)}
+  <ellipse cx="640" cy="330" rx="250" ry="85" fill="url(#cityAura)" class="moon"/>
+  ${glider(132, 108, PAL.cyan, 14, 1)}${glider(168, 192, PAL.pink, 18, 6)}
+  ${sectionTitle(40, 46, "🌃", "CONTRIBUTION CITY", `${total} contributions in the last year — every neon tower is a day of shipping`, PAL.cyan)}
+  ${legend}
   ${city}`;
   return svgDoc(W, H, body, {
     label: `${total} contributions in the last year, drawn as a night city`,
+    defs: `<radialGradient id="cityAura"><stop offset="0" stop-color="${PAL.purple}" stop-opacity=".34"/><stop offset=".55" stop-color="${PAL.cyan}" stop-opacity=".12"/><stop offset="1" stop-color="${PAL.purple}" stop-opacity="0"/></radialGradient>`,
     style: `.cb,.tile{transform-box:fill-box;transform-origin:50% 100%;animation:cycle 16s cubic-bezier(.2,.9,.3,1.1) infinite both}.tile{transform-origin:50% 50%}
 @keyframes cycle{0%{transform:scaleY(0);opacity:0}7%{transform:scaleY(1);opacity:1}82%{transform:scaleY(1);opacity:1}92%,100%{transform:scaleY(0);opacity:0}}`,
     seed: 43, starCount: 120, starH: 220,
+  });
+}
+
+// ───────────────────────── 6B. PINNED REPOSITORIES (2x3 NEON GRID) ─────────────────────────
+function pinnedHeader() {
+  const W = 1000, H = 82;
+  const body = `
+  <g class="fu">
+    <text x="36" y="34" font-size="13" class="mono" fill="${PAL.cyan}" letter-spacing="3" filter="url(#glowS)">📌 PINNED REPOSITORIES · PRODUCTION FLEET</text>
+    <text x="36" y="56" font-size="14.5" font-weight="600" fill="${PAL.sub}">Click any neon card to open the repository — live commit counts, latest SHAs &amp; sparklines</text>
+  </g>
+  <g class="fu" style="${d(0.25)}">
+    <rect x="818" y="25" width="146" height="30" rx="15" fill="${PAL.purple}" fill-opacity=".14" stroke="${PAL.purple}" stroke-opacity=".8"/>
+    <circle cx="836" cy="40" r="4" fill="${PAL.green}" class="bk"/>
+    <text x="848" y="44" font-size="11" class="mono" font-weight="700" fill="#fff" letter-spacing="1.2">6 / 6 PINNED</text>
+  </g>
+  <line x1="36" y1="72" x2="964" y2="72" stroke="${PAL.line}" stroke-width="1.2"/>
+  <rect x="36" y="71" width="110" height="2.4" rx="1.2" fill="${PAL.cyan}" filter="url(#glowS)"><animate attributeName="x" values="36;854;36" dur="7s" repeatCount="indefinite"/></rect>`;
+  return svgDoc(W, H, body, { label: "Pinned Repositories — Production Fleet", seed: 61, starCount: 28, starH: 70 });
+}
+
+function pinnedCard(p, meta, idx) {
+  const W = 490, H = 198, r = rng(300 + idx), a = p.accent;
+  const slug = p.repo.split("/").pop();
+  const desc = wrap(p.pinDesc || `${p.tagline}. ${p.highlights[0]}.`, 60, 2);
+  const langColors = { TypeScript: "#3178c6", JavaScript: "#f1e05a", PHP: "#b967ff" };
+  const lCol = langColors[meta.lang] || a;
+
+  // corner neon brackets
+  const br = (x, y, dx, dy) => `<path d="M${x} ${y + dy} V${y} H${x + dx}" fill="none" stroke="${a}" stroke-width="2.2" filter="url(#glowS)"/>`;
+  const corners = br(10, 10, 18, 18) + br(W - 10, 10, -18, 18) + br(10, H - 10, 18, -18) + br(W - 10, H - 10, -18, -18);
+
+  // mini sparkline
+  let spark = "";
+  for (let k = 0; k < 8; k++) {
+    const sh = 6 + ((idx * 7 + k * 5) % 15);
+    spark += `<rect x="${414 + k * 6.5}" y="${179 - sh}" width="4" height="${sh}" rx="1.5" fill="${a}" class="eq" style="${d(k * 0.09)};animation-duration:${f(0.7 + (k % 3) * 0.3)}s"/>`;
+  }
+
+  const badge = p.live
+    ? `<rect x="378" y="19" width="90" height="22" rx="11" fill="${PAL.green}" fill-opacity=".14" stroke="${PAL.green}"/><circle cx="392" cy="30" r="3.5" fill="${PAL.green}" class="bk"/><text x="401" y="34" font-size="10" font-weight="800" fill="${PAL.green}" letter-spacing=".8">LIVE APP</text>`
+    : `<rect x="378" y="19" width="90" height="22" rx="11" fill="${PAL.purple}" fill-opacity=".14" stroke="${PAL.purple}"/><circle cx="392" cy="30" r="3.5" fill="${PAL.purple}" class="bk"/><text x="401" y="34" font-size="10" font-weight="800" fill="${PAL.purple}" letter-spacing=".8">OPEN SRC</text>`;
+
+  const body = `
+  ${silhouette(r, W, H + 2, { maxH: 32, opacity: 0.4 })}
+  <rect x="4" y="4" width="${W - 8}" height="${H - 8}" rx="15" fill="${a}" fill-opacity=".045" stroke="${a}" stroke-opacity=".35"/>
+  <rect x="4" y="4" width="${W - 8}" height="${H - 8}" rx="15" fill="none" stroke="${a}" stroke-width="1.2" stroke-opacity=".55" class="nf" style="${d(idx * 0.8)}"/>
+  <g clip-path="url(#pclip)"><rect x="0" y="0" width="90" height="${H}" fill="url(#shineG)" class="shine" style="${d(idx * 0.55)}"/></g>
+  ${corners}
+  <!-- repo icon & slug -->
+  <g transform="translate(22 20)" fill="none" stroke="${a}" stroke-width="1.7">
+    <path d="M3 2.5A2.5 2.5 0 0 1 5.5 0h10v16h-10A2.5 2.5 0 0 1 3 13.5z"/><path d="M3 13.5A2.5 2.5 0 0 1 5.5 11h10"/>
+  </g>
+  <text x="46" y="35" class="mono" font-size="16.5" font-weight="800" fill="#fff">${esc(slug)}</text>
+  ${badge}
+  ${desc.map((l, i) => `<text x="22" y="${62 + i * 19}" font-size="12.8" fill="#dfd5ff">${esc(l)}</text>`).join("")}
+  ${chips(p.chips.slice(0, 4), 22, 98, 446, 0.2 + idx * 0.08, a, 10.5)}
+  <line x1="22" y1="146" x2="${W - 22}" y2="146" stroke="${a}" stroke-opacity=".24"/>
+  <circle cx="28" cy="169" r="5" fill="${lCol}"/>
+  <text x="39" y="173" font-size="12" font-weight="700" fill="#fff">${esc(meta.lang)}</text>
+  <text x="132" y="173" font-size="11.5" class="mono" font-weight="700" fill="${a}">⚡ ${meta.commits} commit${meta.commits === 1 ? "" : "s"}</text>
+  <text x="256" y="173" font-size="11" class="mono" fill="${PAL.sub}">#${esc(meta.sha)} · ${esc(meta.date)}</text>
+  ${spark}`;
+
+  return svgDoc(W, H, body, {
+    label: `Pinned repository: ${slug}`,
+    defs: `<clipPath id="pclip"><rect x="4" y="4" width="${W - 8}" height="${H - 8}" rx="15"/></clipPath>`,
+    seed: 310 + idx, starCount: 24, starH: 130, frame: false,
+  });
+}
+
+// ───────────────────────── 6C. CONTRIBUTION & COMMIT ACTIVITY TELEMETRY ─────────────────────────
+function activity({ days, commits }) {
+  const W = 1000, H = 456, r = rng(71);
+  // 1) Last 12 calendar months from days
+  const byMonth = new Map();
+  for (const x of days) {
+    if (!x.date) continue;
+    const ym = x.date.slice(0, 7);
+    byMonth.set(ym, (byMonth.get(ym) || 0) + x.count);
+  }
+  const months = [...byMonth.entries()].sort((a, b) => a[0].localeCompare(b[0])).slice(-12);
+  const mNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const mMax = Math.max(1, ...months.map((m) => m[1]));
+  const x0 = 64, x1 = 438, yBase = 230, maxH = 88;
+  const stepX = months.length > 1 ? (x1 - x0) / (months.length - 1) : 1;
+  const mPts = months.map(([, v], i) => [x0 + i * stepX, yBase - (v / mMax) * maxH]);
+  let peakIdx = 0;
+  months.forEach(([, v], i) => { if (v >= months[peakIdx][1]) peakIdx = i; });
+
+  const areaPts = [[x0, yBase], ...mPts, [mPts[mPts.length - 1][0], yBase]];
+  let chart = `
+  <rect x="36" y="88" width="432" height="340" rx="14" fill="${PAL.panel}" fill-opacity=".76" stroke="${PAL.line}"/>
+  <text x="58" y="116" class="mono" font-size="11.5" font-weight="700" letter-spacing="2.2" fill="${PAL.cyan}">12-MONTH CONTRIBUTION VELOCITY</text>
+  ${[0, 0.5, 1].map((g) => `<line x1="${x0}" y1="${f(yBase - g * maxH)}" x2="${x1}" y2="${f(yBase - g * maxH)}" stroke="#fff" stroke-opacity=".07" stroke-dasharray="3 4"/>`).join("")}
+  <polygon points="${pts(areaPts)}" fill="url(#velGrad)"/>
+  <polyline points="${pts(mPts)}" fill="none" stroke="${PAL.cyan}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#glowS)" stroke-dasharray="600" stroke-dashoffset="600"><animate attributeName="stroke-dashoffset" from="600" to="0" dur="2.2s" fill="freeze"/></polyline>`;
+  mPts.forEach(([px, py], i) => {
+    const [, val] = months[i];
+    const mm = mNames[Number(months[i][0].slice(5, 7)) - 1] || "";
+    chart += `<text x="${f(px)}" y="248" text-anchor="middle" font-size="9.5" class="mono" fill="${i === peakIdx ? PAL.cyan : PAL.dim}">${mm}</text>`;
+    if (val > 0) {
+      chart += `<circle cx="${f(px)}" cy="${f(py)}" r="${i === peakIdx ? 4.5 : 3}" fill="${i === peakIdx ? PAL.pink : PAL.cyan}" filter="url(#glowS)"/>`;
+    }
+    if (i === peakIdx) {
+      chart += `<circle cx="${f(px)}" cy="${f(py)}" r="10" fill="none" stroke="${PAL.pink}" class="pl"/>`;
+      chart += `<rect x="${f(Math.min(x1 - 54, Math.max(x0, px - 28)))}" y="${f(py - 26)}" width="56" height="18" rx="9" fill="${PAL.pink}" fill-opacity=".2" stroke="${PAL.pink}"/><text x="${f(Math.min(x1 - 26, Math.max(x0 + 28, px)))}" y="${f(py - 13.5)}" text-anchor="middle" font-size="10" class="mono" font-weight="800" fill="#fff">${val} peak</text>`;
+    }
+  });
+
+  // 2) 7-day weekly shipping rhythm
+  const dow = [0, 0, 0, 0, 0, 0, 0];
+  for (const x of days) dow[x.day] = (dow[x.day] || 0) + x.count;
+  const dMax = Math.max(1, ...dow);
+  const dNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const dCols = [PAL.purple, PAL.cyan, PAL.cyan, PAL.pink, PAL.cyan, PAL.green, PAL.purple];
+  chart += `<line x1="58" y1="268" x2="446" y2="268" stroke="${PAL.line}" stroke-opacity=".8"/>`;
+  chart += `<text x="58" y="292" class="mono" font-size="11.5" font-weight="700" letter-spacing="2.2" fill="${PAL.pink}">WEEKLY SHIPPING RHYTHM</text>`;
+  dow.forEach((v, i) => {
+    const bx = 66 + i * 54, bw = 28, bh = Math.max(6, (v / dMax) * 68), by = 392 - bh;
+    chart += `<rect x="${bx}" y="324" width="${bw}" height="68" rx="6" fill="#fff" fill-opacity=".04"/>`;
+    chart += `<rect x="${bx}" y="${f(by)}" width="${bw}" height="${f(bh)}" rx="6" fill="${dCols[i]}" fill-opacity=".85" filter="url(#glowS)" class="b" style="${d(0.4 + i * 0.1)}"/>`;
+    chart += `<text x="${bx + bw / 2}" y="${f(by - 6)}" text-anchor="middle" font-size="10" class="mono fi" font-weight="700" fill="#fff" style="${d(0.8 + i * 0.1)}">${v}</text>`;
+    chart += `<text x="${bx + bw / 2}" y="410" text-anchor="middle" font-size="10.5" font-weight="700" fill="${PAL.sub}">${dNames[i]}</text>`;
+  });
+
+  // 3) Right Panel — Live Git Dispatch
+  let feed = `
+  <rect x="488" y="88" width="476" height="340" rx="14" fill="${PAL.panel}" fill-opacity=".76" stroke="${PAL.line}"/>
+  <text x="512" y="116" class="mono" font-size="11.5" font-weight="700" letter-spacing="2.2" fill="${PAL.green}">LIVE COMMIT DISPATCH</text>
+  <g><rect x="814" y="101" width="128" height="21" rx="10.5" fill="${PAL.green}" fill-opacity=".14" stroke="${PAL.green}"/><circle cx="828" cy="111.5" r="3.5" fill="${PAL.green}" class="bk"/><text x="838" y="115.5" font-size="9.5" class="mono" font-weight="800" fill="${PAL.green}">BRANCH · MAIN</text></g>
+  <line x1="520" y1="138" x2="520" y2="404" stroke="${PAL.line}" stroke-width="2.4"/>
+  <circle cx="520" cy="138" r="3.8" fill="${PAL.cyan}" filter="url(#glowS)"><animate attributeName="cy" values="138;404;138" dur="5.5s" repeatCount="indefinite"/></circle>`;
+
+  commits.slice(0, 5).forEach((cm, i) => {
+    const cy = 144 + i * 54;
+    const msg = cm.msg.length > 52 ? cm.msg.slice(0, 51).trimEnd() + "…" : cm.msg;
+    feed += `
+    <g class="si" style="${d(0.3 + i * 0.22)}">
+      <circle cx="520" cy="${cy + 16}" r="6" fill="#0b0420" stroke="${cm.accent}" stroke-width="2.2"/>
+      <circle cx="520" cy="${cy + 16}" r="2.6" fill="${cm.accent}" class="bk" style="${d(i * 0.35)}"/>
+      <rect x="538" y="${cy - 2}" width="406" height="44" rx="9" fill="${cm.accent}" fill-opacity=".065" stroke="${cm.accent}" stroke-opacity=".42"/>
+      <text x="552" y="${cy + 14}" class="mono" font-size="11.5" font-weight="800" fill="${cm.accent}">${esc(cm.repo)}</text>
+      <text x="932" y="${cy + 14}" text-anchor="end" class="mono" font-size="10.5" fill="${PAL.sub}">#${esc(cm.sha)} · ${esc(cm.date)}</text>
+      <text x="552" y="${cy + 32}" font-size="11.8" fill="#f0ebff">${esc(msg)}</text>
+    </g>`;
+  });
+
+  const body = `
+  ${silhouette(r, W, H, { maxH: 36, opacity: 0.38 })}
+  ${sectionTitle(40, 44, "⚡", "CONTRIBUTION & ACTIVITY TELEMETRY", "Real-time git commit stream, 12-month velocity curve & weekly shipping rhythm", PAL.pink)}
+  ${chart}
+  ${feed}`;
+
+  return svgDoc(W, H, body, {
+    label: "Contribution and live commit activity telemetry",
+    defs: `<linearGradient id="velGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${PAL.cyan}" stop-opacity=".38"/><stop offset="1" stop-color="${PAL.purple}" stop-opacity="0"/></linearGradient>`,
+    seed: 72, starCount: 55, starH: 95,
   });
 }
 
@@ -714,6 +889,7 @@ function streaks(days) {
 async function languages(login) {
   const repos = await get(`https://api.github.com/users/${login}/repos?per_page=100`, "json");
   const own = repos.filter((x) => !x.fork);
+  const repoMap = Object.fromEntries(own.map((x) => [x.name.toLowerCase(), x]));
   const bytes = {};
   for (const rp of own) {
     try {
@@ -726,7 +902,69 @@ async function languages(login) {
   }
   const sum = Object.values(bytes).reduce((a, b) => a + b, 0) || 1;
   const langs = Object.entries(bytes).map(([name, v]) => ({ name, pct: (v / sum) * 100 })).sort((a, b) => b.pct - a.pct);
-  return { langs, repos: own.length };
+  return { langs, repos: own.length, repoMap };
+}
+
+function shortDate(iso) {
+  if (!iso) return "recent";
+  const dt = new Date(iso);
+  return dt.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+}
+
+async function repoTelemetry(login, repoMap) {
+  const headers = { "User-Agent": "night-city-generator" };
+  if (TOKEN) headers.Authorization = `Bearer ${TOKEN}`;
+  const pinMeta = {};
+  const allCommits = [];
+  await Promise.all(
+    DATA.projects.map(async (p) => {
+      const slug = p.repo.split("/").pop();
+      const info = repoMap[slug.toLowerCase()] || {};
+      const rawLang = info.language === "Hack" ? "PHP" : info.language || p.chips[0];
+      let commits = 1, sha = "HEAD", date = "recent";
+      try {
+        const r1 = await fetch(`https://api.github.com/repos/${login}/${slug}/commits?per_page=3`, { headers });
+        if (r1.ok) {
+          const list = await r1.json();
+          commits = Math.max(1, list.length);
+          if (list[0]) {
+            sha = list[0].sha.slice(0, 7);
+            date = shortDate(list[0].commit?.author?.date);
+          }
+          for (const cm of list) {
+            const msg = (cm.commit?.message || "").split("\n")[0].trim();
+            if (msg)
+              allCommits.push({
+                repo: slug,
+                accent: p.accent,
+                sha: cm.sha.slice(0, 7),
+                iso: cm.commit?.author?.date || "",
+                date: shortDate(cm.commit?.author?.date),
+                msg,
+              });
+          }
+        }
+        const rCount = await fetch(`https://api.github.com/repos/${login}/${slug}/commits?per_page=1`, { headers });
+        if (rCount.ok) {
+          const link = rCount.headers.get("link") || "";
+          const m = link.match(/[?&]page=(\d+)>;\s*rel="last"/);
+          commits = m ? Number(m[1]) : 1;
+        }
+      } catch {}
+      pinMeta[p.key] = { lang: rawLang, commits, sha, date };
+    }),
+  );
+  allCommits.sort((a, b) => b.iso.localeCompare(a.iso));
+  // pick diverse recent commits (at most 2 per repo so multiple projects shine in the feed)
+  const seen = {};
+  const topCommits = [];
+  for (const c of allCommits) {
+    if ((seen[c.repo] || 0) >= 1) continue;
+    seen[c.repo] = 1;
+    topCommits.push(c);
+    if (topCommits.length >= 5) break;
+  }
+  return { pinMeta, topCommits };
 }
 
 // ───────────────────────── main ─────────────────────────
@@ -741,13 +979,16 @@ try {
 const { days, total } = parseContributions(await get(`https://github.com/users/${USER}/contributions`));
 if (!days.length) throw new Error("No contribution data parsed");
 const { current, longest } = streaks(days);
-const { langs, repos } = await languages(USER);
+const { langs, repos, repoMap } = await languages(USER);
+const { pinMeta, topCommits } = await repoTelemetry(USER, repoMap);
 
 const files = {
   "night-city-header.svg": header({ user, avatar }),
   "about.svg": about(),
   "stack.svg": stack(),
   "stats.svg": stats({ repos, total, current, longest, langs }),
+  "pinned-header.svg": pinnedHeader(),
+  "activity.svg": activity({ days, commits: topCommits }),
   "night-city.svg": contributionCity({ days, total, login: USER }),
   "footer.svg": footer(),
   "btn-portfolio.svg": button("PORTFOLIO", "◎", PAL.cyan, 0.5),
@@ -756,7 +997,10 @@ const files = {
   "pill-live.svg": miniPill("LIVE DEPLOY", "", PAL.green, 0.4),
   "pill-code.svg": miniPill("SOURCE CODE", "", PAL.cyan, 1.6),
 };
-DATA.projects.forEach((p, i) => (files[`project-${p.key}.svg`] = projectCard(p, i)));
+DATA.projects.forEach((p, i) => {
+  files[`project-${p.key}.svg`] = projectCard(p, i);
+  files[`pin-${p.key}.svg`] = pinnedCard(p, pinMeta[p.key], i);
+});
 
 await mkdir(OUT, { recursive: true });
 for (const [name, svg] of Object.entries(files)) await writeFile(`${OUT}/${name}`, svg);
