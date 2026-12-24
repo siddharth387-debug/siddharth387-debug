@@ -262,15 +262,15 @@ const sectionTitle = (x, y, icon, title, sub, color = PAL.cyan) =>
 
 // ───────────────────────── 1. HEADER ─────────────────────────
 function header({ user, avatar }) {
-  const W = 1000, H = 300, r = rng(7);
-  const bio = wrap(user.bio || "", 58, 2);
+  const W = 1000, H = 310, r = rng(7);
+  const bio = wrap(user.bio || "", 68, 3);
   const hw = 9, hh = 4.5, rows = 5, cols = Math.ceil(W / (hw * 2)) + 2;
   let city = "";
   for (let row = 0; row < rows; row++)
     for (let c = 0; c < cols; c++) {
       if (r() < 0.12) continue;
-      const cx = c * hw * 2 + (row % 2) * hw - hw, cy = H - 62 + row * hh * 2.2;
-      const h = (8 + Math.pow(r(), 1.8) * 70) * (cx < 580 ? 0.38 : 1) * (1 - row * 0.08);
+      const cx = c * hw * 2 + (row % 2) * hw - hw, cy = H - 60 + row * hh * 2.2;
+      const h = (8 + Math.pow(r(), 1.8) * 70) * (cx < 660 ? 0.3 : 1) * (1 - row * 0.08);
       city += building({
         cx, cy, hw: hw * 0.82, hh: hh * 0.82, h, r,
         top: PAL.tops[Math.floor(r() * PAL.tops.length)],
@@ -278,16 +278,16 @@ function header({ user, avatar }) {
         beacon: h > 55 && r() < 0.6,
       });
     }
-  const mx = 880, my = 95, mr = 52;
-  const locY = 152 + bio.length * 24;
+  const mx = 880, my = 96, mr = 52;
+  const locY = 148 + bio.length * 22;
   const body = `
   ${shootingStar(700, 40, 1)}${shootingStar(420, 25, 5.5)}
   ${moon(mx, my, mr)}
   ${avatar ? `<image href="${avatar}" xlink:href="${avatar}" x="${mx - mr + 5}" y="${my - mr + 5}" width="${(mr - 5) * 2}" height="${(mr - 5) * 2}" clip-path="url(#av)" preserveAspectRatio="xMidYMid slice"/>` : ""}
   <circle cx="${mx}" cy="${my}" r="${mr + 8}" fill="none" stroke="${PAL.window}" stroke-opacity=".5" class="pl"/>
-  <text x="44" y="58" class="fu mono" fill="${PAL.sub}" font-size="14" style="${d(0.1)}">@${esc(user.login)}</text>
-  <text x="42" y="112" class="fu" fill="#fff" font-size="52" font-weight="800" style="${d(0.25)}">${esc(user.name || user.login)}</text>
-  ${bio.map((l, i) => `<text x="44" y="${148 + i * 24}" class="fu" fill="${PAL.sub}" font-size="18" font-weight="600" style="${d(0.4 + i * 0.1)}">${esc(l)}</text>`).join("")}
+  <text x="44" y="54" class="fu mono" fill="${PAL.sub}" font-size="14" style="${d(0.1)}">@${esc(user.login)}</text>
+  <text x="42" y="106" class="fu" fill="#fff" font-size="50" font-weight="800" style="${d(0.25)}">${esc(user.name || user.login)}</text>
+  ${bio.map((l, i) => `<text x="44" y="${140 + i * 22}" class="fu" fill="${PAL.sub}" font-size="16.5" font-weight="600" style="${d(0.4 + i * 0.1)}">${esc(l)}</text>`).join("")}
   ${user.location ? `<text x="44" y="${locY}" class="fu" fill="#fff" font-size="13" font-weight="700" style="${d(0.7)}">📍 ${esc(user.location)}</text>` : ""}
   <g class="fu" style="${d(0.9)}"><rect x="140" y="${locY - 14}" width="122" height="20" rx="10" fill="${PAL.green}" fill-opacity=".12" stroke="${PAL.green}" stroke-opacity=".8"/><circle cx="153" cy="${locY - 4}" r="3.5" fill="${PAL.green}" class="bk"/><text x="162" y="${locY}" font-size="11" font-weight="700" fill="${PAL.green}" letter-spacing="1">OPEN TO WORK</text></g>
   <rect y="${H - 110}" width="${W}" height="110" fill="url(#haze)"/>
@@ -577,7 +577,7 @@ function stats({ repos, total, current, longest, langs }) {
   let s = sectionTitle(40, 46, "📡", "CITY POWER GRID", "Live numbers, refreshed by GitHub Actions every 12 hours", PAL.pink);
   const tiles = [
     { v: String(total), l: "CONTRIBUTIONS · 1Y", c: PAL.cyan },
-    { v: String(repos), l: "PUBLIC REPOS", c: PAL.purple },
+    { v: String(repos), l: "ORIGINAL REPOS", c: PAL.purple },
     { v: String(current), l: "CURRENT STREAK · DAYS", c: PAL.pink },
     { v: String(longest), l: "LONGEST STREAK · DAYS", c: PAL.green },
   ];
@@ -594,11 +594,12 @@ function stats({ repos, total, current, longest, langs }) {
   s += `<text x="${lx}" y="${ly + 28}" class="mono" font-size="12" letter-spacing="2.5" fill="${PAL.sub}">LANGUAGES BY CODE</text>`;
   const colors = [PAL.cyan, PAL.purple, PAL.pink, PAL.green, "#ffb86c", "#01cdfe"];
   langs.slice(0, 6).forEach((lg, k) => {
-    const y = ly + 50 + k * 22, wmax = 200, w = Math.max(4, (lg.pct / langs[0].pct) * wmax);
+    const y = ly + 50 + k * 22, wmax = 196, w = Math.max(5, (lg.pct / langs[0].pct) * wmax);
+    const pctLabel = lg.pct < 0.1 ? "<0.1%" : `${lg.pct.toFixed(1)}%`;
     s += `<text x="${lx}" y="${y + 4}" font-size="12" font-weight="700" fill="#fff" class="fi" style="${d(0.4 + k * 0.1)}">${esc(lg.name)}</text>`;
     s += `<rect x="${lx + 100}" y="${y - 6}" width="${wmax}" height="10" rx="5" fill="#fff" fill-opacity=".06"/>`;
     s += `<rect x="${lx + 100}" y="${y - 6}" width="${f(w)}" height="10" rx="5" fill="${colors[k]}" class="bar" filter="url(#glowS)" style="${d(0.6 + k * 0.15)}"/>`;
-    s += `<text x="${lx + 340}" y="${y + 4}" text-anchor="end" font-size="11" class="mono fi" fill="${PAL.sub}" style="${d(1 + k * 0.1)}">${lg.pct.toFixed(1)}%</text>`;
+    s += `<text x="${lx + 344}" y="${y + 4}" text-anchor="end" font-size="11" class="mono fi" fill="${PAL.sub}" style="${d(1 + k * 0.1)}">${esc(pctLabel)}</text>`;
   });
   return svgDoc(W, H, silhouette(r, W, H, { maxH: 34, opacity: 0.35 }) + s, { label: `${total} contributions in the last year`, seed: 42, starCount: 50, starH: 90 });
 }
@@ -616,7 +617,9 @@ function contributionCity({ days, total, login }) {
     const cx = ox + (c.week - c.day) * hw, cy = oy + (c.week + c.day) * hh;
     const delay = (c.week / weeks) * 4 + c.day * 0.05;
     if (!c.count && !c.level) {
-      city += `<polygon class="tile" style="${d(delay)}" points="${pts([[cx, cy - hh * 0.85], [cx + hw * 0.85, cy], [cx, cy + hh * 0.85], [cx - hw * 0.85, cy]])}" fill="${PAL.road}"/>`;
+      city += `<polygon class="tile" style="${d(delay)}" points="${pts([[cx, cy - hh * 0.85], [cx + hw * 0.85, cy], [cx, cy + hh * 0.85], [cx - hw * 0.85, cy]])}" fill="${PAL.road}" stroke="#331a6b" stroke-width=".6"/>`;
+      if ((c.day === 0 || c.day === 6) && c.week % 4 === 0)
+        city += `<g class="tile" style="${d(delay)}"><line x1="${f(cx)}" y1="${f(cy)}" x2="${f(cx)}" y2="${f(cy - 6)}" stroke="#5c3b9e" stroke-width=".8"/><circle cx="${f(cx)}" cy="${f(cy - 6.5)}" r="1.3" fill="${PAL.window}" class="tw" style="${d(r() * 3)}"/></g>`;
       continue;
     }
     const norm = c.count ? Math.sqrt(c.count / maxCount) : c.level / 4;
