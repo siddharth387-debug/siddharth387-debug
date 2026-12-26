@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="64" viewBox="0 0 300 64" role="img" aria-label="PORTFOLIO"><title>PORTFOLIO</title><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07021a"/><stop offset="1" stop-color="#2a0f55"/></linearGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#fff6c2" stop-opacity=".9"/><stop offset=".45" stop-color="#ffe98a" stop-opacity=".35"/><stop offset="1" stop-color="#ffe98a" stop-opacity="0"/></radialGradient>
+<radialGradient id="moonFace" cx=".4" cy=".4"><stop offset="0" stop-color="#fffbe0"/><stop offset="1" stop-color="#f3dc7a"/></radialGradient>
+<linearGradient id="trail" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b967ff" stop-opacity="0"/><stop offset="1" stop-color="#b967ff" stop-opacity=".25"/></linearGradient>
+<linearGradient id="scanG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2de2e6" stop-opacity="0"/><stop offset=".5" stop-color="#2de2e6" stop-opacity=".07"/><stop offset="1" stop-color="#2de2e6" stop-opacity="0"/></linearGradient>
+<linearGradient id="shineG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="glowS" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<clipPath id="pill"><rect x="6" y="8" width="288" height="48" rx="24"/></clipPath></defs><style>
+text{font-family:'Segoe UI',Ubuntu,'Helvetica Neue',Arial,sans-serif}
+.mono{font-family:'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace}
+.tw{animation:tw 3s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.15}to{opacity:1}}
+.fl{animation:fl 4s steps(1) infinite}
+@keyframes fl{0%,100%{opacity:.95}30%{opacity:.1}45%{opacity:.95}70%{opacity:.2}}
+.bk{animation:bk 1.6s ease-in-out infinite}
+@keyframes bk{0%,100%{opacity:1}50%{opacity:.1}}
+.moon{animation:glow 5s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.55}to{opacity:1}}
+.shoot{animation:shoot 9s linear infinite}
+@keyframes shoot{0%,88%{transform:translate(0,0);opacity:0}90%{opacity:1}100%{transform:translate(-260px,130px);opacity:0}}
+.fu{animation:fu .8s ease-out both}
+@keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fi{animation:fi .6s ease-out both}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.si{animation:si .7s ease-out both}
+@keyframes si{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.nf{animation:nf 7s linear infinite}
+@keyframes nf{0%,17%,21%,24%,61%,65%,100%{opacity:1}19%,23%,63%{opacity:.25}}
+.flow{stroke-dasharray:4 6;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-20}}
+.pl{transform-box:fill-box;transform-origin:center;animation:pl 2.4s ease-in-out infinite}
+@keyframes pl{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.3);opacity:.5}}
+.bar{transform-box:fill-box;transform-origin:0 50%;animation:bar 1.8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.eq{transform-box:fill-box;transform-origin:50% 50%;animation:eq 1s ease-in-out infinite alternate}
+@keyframes eq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+.wl{animation:wl 7s steps(1) infinite}
+@keyframes wl{0%,100%{opacity:.75}40%{opacity:.08}60%{opacity:.75}}
+.scan{animation:scan 7s linear infinite}
+@keyframes scan{from{transform:translateY(-60px)}to{transform:translateY(420px)}}
+.cyc4{animation:cyc4 8s infinite both}
+@keyframes cyc4{0%{opacity:0}3%,22%{opacity:1}25%,100%{opacity:0}}
+.seq{animation:seq 9s infinite both}
+@keyframes seq{0%{opacity:0;transform:translateY(6px)}6%,82%{opacity:1;transform:none}90%,100%{opacity:0}}
+.node{animation:node 6s infinite both}
+@keyframes node{0%{opacity:1}18%,100%{opacity:.12}}
+.dot16{animation:dot16 4s infinite both}
+@keyframes dot16{0%{opacity:1}30%,100%{opacity:.18}}
+.draw{stroke-dasharray:240;animation:draw 6s ease-in-out infinite both}
+@keyframes draw{0%{stroke-dashoffset:240}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-240}}
+.breathe{transform-box:fill-box;transform-origin:center;animation:breathe 8s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.68)}50%{transform:scale(1.06)}}
+.inhale{animation:inhale 8s infinite}
+@keyframes inhale{0%,44%{opacity:1}50%,94%{opacity:0}100%{opacity:1}}
+.exhale{animation:exhale 8s infinite}
+@keyframes exhale{0%,44%{opacity:0}50%,94%{opacity:1}100%{opacity:0}}
+.duck{transform-box:fill-box;transform-origin:50% 100%;animation:duck 4s ease-in-out infinite}
+@keyframes duck{0%,30%,100%{transform:scaleY(1)}40%,80%{transform:scaleY(.2)}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop 6s infinite both}
+@keyframes pop{0%{opacity:0;transform:scale(.3)}5%{opacity:1;transform:scale(1.15)}8%,30%{opacity:1;transform:scale(1)}36%,100%{opacity:0;transform:scale(.6)}}
+.blink{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.b{transform-box:fill-box;transform-origin:50% 100%;animation:rise 1.1s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes rise{from{transform:scaleY(0);opacity:0}to{transform:scaleY(1);opacity:1}}
+.shine{animation:shine 4s ease-in-out infinite}
+@keyframes shine{0%,60%{transform:translateX(-120px)}100%{transform:translateX(420px)}}
+.nudge{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+.hue{animation:hue 8s linear infinite}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+</style>
+  <rect x="6" y="8" width="288" height="48" rx="24" fill="#2de2e6" fill-opacity=".1" stroke="#2de2e6" stroke-width="1.6" filter="url(#glowS)"/>
+  <rect x="6" y="8" width="288" height="48" rx="24" fill="none" stroke="#2de2e6" stroke-width="1.6" class="nf" style="animation-delay:0.5s"/>
+  <g clip-path="url(#pill)"><rect x="0" y="0" width="80" height="64" fill="url(#shineG)" class="shine" style="animation-delay:0.4s"/></g>
+  <circle cx="38" cy="32" r="14" fill="#2de2e6" fill-opacity=".2"/><text x="38" y="37.5" text-anchor="middle" font-size="15" font-weight="900" fill="#2de2e6">◎</text>
+  <text x="64" y="37.5" font-size="15" font-weight="800" fill="#fff" letter-spacing="1">PORTFOLIO</text>
+  <text x="266" y="38" font-size="17" font-weight="800" fill="#2de2e6" class="nudge">→</text></svg>
